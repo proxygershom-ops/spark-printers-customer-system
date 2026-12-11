@@ -15,7 +15,13 @@ services:
         fromDatabase:
           name: spark-printers-db
           property: connectionString
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
       - key: CORS_ORIGINS
+        sync: false
+      - key: PAYCHANGU_SECRET_KEY
         sync: false
 
 databases:
