@@ -1,0 +1,55 @@
+name: Organize SPARK PRINTERS project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract and organize
+        shell: bash
+        run: |
+          set -e
+
+          ZIP=$(find . -maxdepth 1 -type f -name "*.zip" | head -n 1)
+          test -n "$ZIP"
+
+          rm -rf extracted
+          mkdir extracted
+          unzip -q "$ZIP" -d extracted
+
+          rm -rf backend customer-android admin-android docs
+          rm -f AndroidManifest.xml MainActivity.java colors.xml
+          rm -f index.html network_security_config.xml
+          rm -f strings.xml style.css styles.xml
+
+          cp -R extracted/backend ./backend
+          cp -R extracted/customer-android ./customer-android
+          cp -R extracted/admin-android ./admin-android
+          cp -R extracted/docs ./docs
+          cp extracted/README.md ./README.md
+
+          rm -rf admin-android/customer-android
+          rm -rf extracted
+          rm -f "$ZIP"
+
+      - name: Commit organized project
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Organize SPARK PRINTERS project structure"
+            git push
+          fi
