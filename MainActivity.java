@@ -1,0 +1,3 @@
+package com.sparkprinters.admin;
+import android.app.Activity; import android.os.Bundle; import android.webkit.*;
+public class MainActivity extends Activity { public void onCreate(Bundle b){super.onCreate(b); WebView w=new WebView(this); w.setWebViewClient(new WebViewClient()); WebSettings s=w.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); w.loadUrl(getString(com.sparkprinters.admin.R.string.server_url)); setContentView(w);} }
