@@ -2,6 +2,7 @@ services:
   - type: web
     name: spark-printers-platform
     runtime: node
+    rootDir: backend
     plan: free
     buildCommand: npm install
     startCommand: npm start
