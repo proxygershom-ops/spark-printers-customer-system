@@ -1,4 +1,4 @@
-# SPARK PRINTERS Customer Communication & Services System v0.8
+# infinity general dealers and suppliers Customer Communication & Services System v0.8
 
 This package contains the v0.4 source carried forward through the v0.5–v0.8 architecture.
 
